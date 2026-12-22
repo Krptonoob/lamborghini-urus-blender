@@ -1,0 +1,8 @@
+# Exclude intermediate animation frames and temporary/QC scratch files
+renders/frames/
+renders/qc/qc_*.png
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+.DS_Store
