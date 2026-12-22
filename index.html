@@ -9,20 +9,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#" class="brand">
         <span>URUS</span>
-        <span class="brand-sub">BLENDER 4.2 // CYCLES</span>
+        <span class="brand-sub">INTERACTIVE 3D // BLENDER 4.2</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#showroom">3D Model</a>
         <a href="#film">Commercial</a>
         <a href="#stills">1080p Stills</a>
         <a href="#angles">7 Cameras</a>
-        <a href="#dynamics">Vehicle Physics</a>
-        <a href="#files">Project Files</a>
+        <a href="#dynamics">Physics</a>
+        <a href="#files">Files</a>
       </nav>
       <a href="lamborghini_urus_commercial.blend" download class="btn btn-primary btn-sm" id="header-download-blend">
         Download .blend
@@ -31,39 +40,107 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-media">
-        <img src="renders/stills/still_01_hero_front3q.png" alt="Giallo Auge Lamborghini Urus front three-quarter view rendered in Blender Cycles" />
-      </div>
-      <div class="container hero-content">
-        <p class="eyebrow">Sant'Agata Proving Ground · AgX Punchy · Intel OpenImageDenoise</p>
-        <h1>Lamborghini Urus</h1>
-        <p class="hero-lead">
-          An editable, fully rigged Blender 4.2 Cycles automotive production featuring multi-panel surfacing,
-          23-inch forged Taigete wheels, articulated double-wishbone suspension, Ackermann front steering,
-          and a 6-scene driving commercial.
-        </p>
-        <div class="hero-actions">
-          <a href="#film" class="btn btn-primary" id="hero-watch-film">Watch Driving Commercial</a>
-          <a href="lamborghini_urus_commercial.blend" download class="btn btn-secondary" id="hero-download-blend">Download .blend (6.7 MB)</a>
-          <a href="https://github.com/Krptonoob/lamborghini-urus-blender" target="_blank" rel="noopener" class="btn btn-secondary" id="hero-github-link">GitHub Repository</a>
+    <section class="showroom-hero" id="showroom">
+      <div class="showroom-stage">
+        <div class="viewer-loading" id="viewer-loading">
+          <div class="viewer-loading-track"><div class="viewer-loading-bar" id="viewer-loading-bar"></div></div>
+          <div class="viewer-loading-text" id="viewer-loading-text">Loading modeled Urus 3D mesh…</div>
         </div>
-        <div class="hero-meta">
-          <div>
-            <div class="hero-stat-val">232.0 m</div>
-            <div class="hero-stat-lbl">Track Distance</div>
+
+        <div id="urus-3d-canvas" class="showroom-canvas" aria-label="Interactive 3D Lamborghini Urus model"></div>
+
+        <div class="stage-overlay-top">
+          <div class="stage-title-block">
+            <p class="eyebrow" style="margin-bottom:0.35rem;">Interactive 3D Model · Direct Blender Export</p>
+            <h1>Lamborghini Urus</h1>
+            <p class="stage-hint">Drag to orbit · Scroll to zoom · Hover + W/S/A/D or Space to drive</p>
           </div>
-          <div>
-            <div class="hero-stat-val">140.1 km/h</div>
-            <div class="hero-stat-lbl">Peak Speed</div>
+          <div class="stage-telemetry" aria-label="Live vehicle telemetry">
+            <div class="tele-cell">
+              <div class="tele-val tele-val--accent" id="hud-speed">0 km/h</div>
+              <div class="tele-lbl">Speed</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-val" id="hud-gear">P</div>
+              <div class="tele-lbl">Gear</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-val" id="hud-steer">+0.0°</div>
+              <div class="tele-lbl">Ackermann</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-val" id="hud-rpm">0 RPM</div>
+              <div class="tele-lbl">Wheels</div>
+            </div>
+            <div class="tele-cell">
+              <div class="tele-val" id="hud-dynamics">P 0.0° · R 0.0°</div>
+              <div class="tele-lbl">Chassis</div>
+            </div>
           </div>
-          <div>
-            <div class="hero-stat-val">0.000 mm</div>
-            <div class="hero-stat-lbl">Tire Contact Err</div>
+        </div>
+
+        <div class="stage-cameras" role="group" aria-label="3D Camera views">
+          <button type="button" class="cam-chip is-active" data-cam-preset="hero" id="cam-preset-hero">Hero 3/4</button>
+          <button type="button" class="cam-chip" data-cam-preset="front" id="cam-preset-front">Front Fascia</button>
+          <button type="button" class="cam-chip" data-cam-preset="rear" id="cam-preset-rear">Rear Diffuser</button>
+          <button type="button" class="cam-chip" data-cam-preset="wheel" id="cam-preset-wheel">23" Wheel &amp; Brake</button>
+          <button type="button" class="cam-chip" data-cam-preset="cockpit" id="cam-preset-cockpit">Inside Cockpit</button>
+          <button type="button" class="cam-chip" data-cam-preset="overhead" id="cam-preset-overhead">Overhead</button>
+          <button type="button" class="cam-chip" id="ctrl-autorotate">Auto-Orbit</button>
+        </div>
+      </div>
+
+      <div class="showroom-dock">
+        <div class="container dock-grid">
+          <div class="dock-group">
+            <div class="dock-label-row">
+              <span>Drive Speed &amp; Wheel Rotation</span>
+              <span class="dock-label-val" id="ctrl-speed-val">0 km/h</span>
+            </div>
+            <input type="range" id="ctrl-speed" class="range-input" min="-25" max="140" value="0" step="1" aria-label="Driving speed km/h" />
+            <div class="dock-btn-row">
+              <button type="button" class="speed-btn" data-drive-speed="-15" id="drive-rev">Reverse</button>
+              <button type="button" class="speed-btn is-active" data-drive-speed="0" id="drive-park">Stop</button>
+              <button type="button" class="speed-btn" data-drive-speed="65" id="drive-cruise">Cruise 65</button>
+              <button type="button" class="speed-btn" data-drive-speed="140" id="drive-corsa">Corsa 140</button>
+              <button type="button" class="speed-btn" id="ctrl-brake">Brake</button>
+              <button type="button" class="speed-btn" id="ctrl-rev">Rev V8</button>
+            </div>
           </div>
-          <div>
-            <div class="hero-stat-val">9.86°</div>
-            <div class="hero-stat-lbl">Ackermann Steer</div>
+
+          <div class="dock-group">
+            <div class="dock-label-row">
+              <span>Ackermann Front Steering &amp; Suspension</span>
+              <span class="dock-label-val" id="ctrl-steer-val">0°</span>
+            </div>
+            <input type="range" id="ctrl-steer" class="range-input" min="-26" max="26" value="0" step="1" aria-label="Front wheel steering angle" />
+            <div class="dock-btn-row">
+              <button type="button" class="speed-btn is-active" data-ride-height="0.0" id="ride-corsa">CORSA</button>
+              <button type="button" class="speed-btn" data-ride-height="0.032" id="ride-strada">STRADA</button>
+              <button type="button" class="speed-btn" data-ride-height="0.068" id="ride-terra">TERRA</button>
+              <button type="button" class="speed-btn" id="ctrl-bump">Road Bump</button>
+              <button type="button" class="speed-btn is-active" id="ctrl-lights">Lights: On</button>
+            </div>
+          </div>
+
+          <div class="dock-group">
+            <div class="dock-label-row">
+              <span>Lamborghini Exterior Paint</span>
+              <span class="dock-label-val">Live Clearcoat</span>
+            </div>
+            <div class="swatch-row" role="group" aria-label="Exterior paint color">
+              <button type="button" class="swatch-btn is-active" data-paint-hex="#e5a206" style="background:#e5a206;" title="Giallo Auge" aria-label="Giallo Auge"></button>
+              <button type="button" class="swatch-btn" data-paint-hex="#44b814" style="background:#44b814;" title="Verde Mantis" aria-label="Verde Mantis"></button>
+              <button type="button" class="swatch-btn" data-paint-hex="#e64d08" style="background:#e64d08;" title="Arancio Borealis" aria-label="Arancio Borealis"></button>
+              <button type="button" class="swatch-btn" data-paint-hex="#b80d14" style="background:#b80d14;" title="Rosso Mars" aria-label="Rosso Mars"></button>
+              <button type="button" class="swatch-btn" data-paint-hex="#0b69c7" style="background:#0b69c7;" title="Blu Cepheus" aria-label="Blu Cepheus"></button>
+              <button type="button" class="swatch-btn" data-paint-hex="#2a2e36" style="background:#2a2e36;" title="Grigio Keres" aria-label="Grigio Keres"></button>
+              <button type="button" class="swatch-btn" data-paint-hex="#e8ecf0" style="background:#e8ecf0;" title="Bianco Monocerus" aria-label="Bianco Monocerus"></button>
+            </div>
+            <div class="dock-btn-row">
+              <a href="lamborghini_urus.glb" download class="btn btn-secondary btn-sm">Download .glb (1.95 MB)</a>
+              <a href="#film" class="btn btn-primary btn-sm">Watch Cycles Film</a>
+            </div>
           </div>
         </div>
       </div>
@@ -591,5 +668,6 @@ blender --background --python scripts/render_deliverables.py -- --animation --en
   </div>
 
   <script src="app.js"></script>
+  <script type="module" src="viewer3d.js"></script>
 </body>
 </html>
