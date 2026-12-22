@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lamborghini Urus — Animated Blender 4.2 Cycles Commercial</title>
+  <meta name="description" content="Photorealistic animated Lamborghini Urus created in Blender 4.2 Cycles with 240 Hz Ackermann steering physics, articulated suspension, 1920x1080 hero stills, 7 camera angles, and full H.264 driving commercial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span>URUS</span>
+        <span class="brand-sub">BLENDER 4.2 // CYCLES</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#film">Commercial</a>
+        <a href="#stills">1080p Stills</a>
+        <a href="#angles">7 Cameras</a>
+        <a href="#dynamics">Vehicle Physics</a>
+        <a href="#files">Project Files</a>
+      </nav>
+      <a href="lamborghini_urus_commercial.blend" download class="btn btn-primary btn-sm" id="header-download-blend">
+        Download .blend
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-media">
+        <img src="renders/stills/still_01_hero_front3q.png" alt="Giallo Auge Lamborghini Urus front three-quarter view rendered in Blender Cycles" />
+      </div>
+      <div class="container hero-content">
+        <p class="eyebrow">Sant'Agata Proving Ground · AgX Punchy · Intel OpenImageDenoise</p>
+        <h1>Lamborghini Urus</h1>
+        <p class="hero-lead">
+          An editable, fully rigged Blender 4.2 Cycles automotive production featuring multi-panel surfacing,
+          23-inch forged Taigete wheels, articulated double-wishbone suspension, Ackermann front steering,
+          and a 6-scene driving commercial.
+        </p>
+        <div class="hero-actions">
+          <a href="#film" class="btn btn-primary" id="hero-watch-film">Watch Driving Commercial</a>
+          <a href="lamborghini_urus_commercial.blend" download class="btn btn-secondary" id="hero-download-blend">Download .blend (6.7 MB)</a>
+          <a href="https://github.com/Krptonoob/lamborghini-urus-blender" target="_blank" rel="noopener" class="btn btn-secondary" id="hero-github-link">GitHub Repository</a>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <div class="hero-stat-val">232.0 m</div>
+            <div class="hero-stat-lbl">Track Distance</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">140.1 km/h</div>
+            <div class="hero-stat-lbl">Peak Speed</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">0.000 mm</div>
+            <div class="hero-stat-lbl">Tire Contact Err</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">9.86°</div>
+            <div class="hero-stat-lbl">Ackermann Steer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="film">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · Animated Driving Sequence</p>
+            <h2 class="section-title">Six-Scene Commercial Film</h2>
+          </div>
+          <p class="section-desc">
+            Rendered in Cycles with real 162° shutter motion blur, dynamic headlight/brake/cockpit ignition keyframes,
+            and seven animated camera cuts. Click any scene chapter below to jump directly to that maneuver.
+          </p>
+        </div>
+
+        <div class="theater-shell">
+          <div class="video-frame">
+            <video
+              id="commercial-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="renders/stills/still_01_hero_front3q.png"
+            >
+              <source src="lamborghini_urus_commercial.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video playback.
+              <a href="lamborghini_urus_commercial.mp4" download>Download lamborghini_urus_commercial.mp4</a>.
+            </video>
+          </div>
+
+          <div class="theater-toolbar">
+            <div class="toolbar-group">
+              <span class="toolbar-meta" id="video-time-display">00:00.0 / 00:14.8</span>
+              <span class="toolbar-meta">· 1280×720 · 24 fps · H.264</span>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="speed-btn" data-speed="0.5" id="speed-05">0.5×</button>
+              <button type="button" class="speed-btn is-active" data-speed="1" id="speed-10">1.0×</button>
+              <button type="button" class="speed-btn" data-speed="1.5" id="speed-15">1.5×</button>
+              <button type="button" class="speed-btn" id="btn-loop">Loop: Off</button>
+              <a href="lamborghini_urus_commercial.mp4" download class="btn btn-secondary btn-sm">Download MP4</a>
+            </div>
+          </div>
+
+          <div class="chapter-grid" role="group" aria-label="Commercial scene chapters">
+            <button type="button" class="chapter-btn is-active" data-start="0.0" data-end="2.0" id="chap-a">
+              <span class="chapter-code">SCENE A</span>
+              <span class="chapter-name">Engine Start</span>
+              <span class="chapter-time">00:00 – 00:02</span>
+            </button>
+            <button type="button" class="chapter-btn" data-start="2.0" data-end="4.8" id="chap-b">
+              <span class="chapter-code">SCENE B</span>
+              <span class="chapter-name">Acceleration</span>
+              <span class="chapter-time">00:02 – 00:05</span>
+            </button>
+            <button type="button" class="chapter-btn" data-start="4.8" data-end="7.3" id="chap-c">
+              <span class="chapter-code">SCENE C</span>
+              <span class="chapter-name">High-Speed Run</span>
+              <span class="chapter-time">00:05 – 00:07</span>
+            </button>
+            <button type="button" class="chapter-btn" data-start="7.3" data-end="10.2" id="chap-d">
+              <span class="chapter-code">SCENE D</span>
+              <span class="chapter-name">S-Bend Cornering</span>
+              <span class="chapter-time">00:07 – 00:10</span>
+            </button>
+            <button type="button" class="chapter-btn" data-start="10.2" data-end="12.7" id="chap-e">
+              <span class="chapter-code">SCENE E</span>
+              <span class="chapter-name">Braking &amp; Stop</span>
+              <span class="chapter-time">00:10 – 00:13</span>
+            </button>
+            <button type="button" class="chapter-btn" data-start="12.7" data-end="14.8" id="chap-f">
+              <span class="chapter-code">SCENE F</span>
+              <span class="chapter-name">Final Hero Orbit</span>
+              <span class="chapter-time">00:13 – 00:15</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="storyboard-card">
+          <div class="storyboard-header">
+            <span>12-Panel Commercial Storyboard (Extracted directly from encoded MP4)</span>
+            <span class="toolbar-meta">Click to inspect full resolution</span>
+          </div>
+          <button
+            type="button"
+            class="storyboard-trigger"
+            id="storyboard-open"
+            data-lightbox-src="renders/qc/final_mp4_storyboard.png"
+            data-lightbox-caption="12-Panel Commercial Storyboard — Scenes A through F extracted from lamborghini_urus_commercial.mp4"
+          >
+            <img src="renders/qc/final_mp4_storyboard.png" alt="12-panel storyboard of the Lamborghini Urus commercial" loading="lazy" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · Full-HD Photography</p>
+            <h2 class="section-title">1920×1080 Hero Stills</h2>
+          </div>
+          <p class="section-desc">
+            Path-traced in Blender Cycles with multi-layer Giallo Auge metallic clearcoat, 2×2 twill carbon fiber,
+            and AgX Punchy tone mapping. Click any frame to open full-screen inspection.
+          </p>
+        </div>
+
+        <div class="stills-grid">
+          <article class="still-card still-card--lead">
+            <button
+              type="button"
+              class="still-thumb"
+              data-lightbox-src="renders/stills/still_01_hero_front3q.png"
+              data-lightbox-caption="Hero Front Three-Quarter — Golden-hour architectural overlook, blazing Y-DRLs, 3D honeycomb mouth, and visible luxury interior"
+            >
+              <img src="renders/stills/still_01_hero_front3q.png" alt="Lamborghini Urus front 3/4 hero still" loading="lazy" />
+            </button>
+            <div class="still-caption">
+              <div>
+                <h3 class="still-title">Golden-Hour Front Three-Quarter</h3>
+                <p class="still-sub">Open 3D hexagonal honeycomb mouth, floating Giallo Y-blades, blazing white Y-DRLs, and visible Nero/Giallo cabin.</p>
+              </div>
+              <span class="still-spec">1920×1080 · 46 mm</span>
+            </div>
+          </article>
+
+          <article class="still-card">
+            <button
+              type="button"
+              class="still-thumb"
+              data-lightbox-src="renders/stills/still_02_rear_braking.png"
+              data-lightbox-caption="Rear Three-Quarter Under Braking — Full-width gloss-black bridge, crimson Y-taillights, 3rd brake strip, LAMBORGHINI script, 6-fin diffuser & quad chrome exhausts"
+            >
+              <img src="renders/stills/still_02_rear_braking.png" alt="Lamborghini Urus rear 3/4 under braking" loading="lazy" />
+            </button>
+            <div class="still-caption">
+              <div>
+                <h3 class="still-title">Rear Fascia &amp; Braking Illumination</h3>
+                <p class="still-sub">Crimson horizontal Y-taillights, blazing roof brake strip, 6-fin carbon diffuser, and quad 105 mm chrome exhausts.</p>
+              </div>
+              <span class="still-spec">1920×1080 · 44 mm</span>
+            </div>
+          </article>
+
+          <article class="still-card">
+            <button
+              type="button"
+              class="still-thumb"
+              data-lightbox-src="renders/stills/still_03_side_action.png"
+              data-lightbox-caption="Low-Angle Side Acceleration — Fast-spinning 23-inch forged rims over stationary yellow brake calipers with real shutter motion blur"
+            >
+              <img src="renders/stills/still_03_side_action.png" alt="Lamborghini Urus side profile accelerating with wheel motion blur" loading="lazy" />
+            </button>
+            <div class="still-caption">
+              <div>
+                <h3 class="still-title">Low-Angle Acceleration Profile</h3>
+                <p class="still-sub">Circumference-locked spinning rims with stationary yellow brake calipers behind blurred spokes and hexagonal carbon wheel arches.</p>
+              </div>
+              <span class="still-spec">1920×1080 · 36 mm</span>
+            </div>
+          </article>
+
+          <article class="still-card">
+            <button
+              type="button"
+              class="still-thumb"
+              data-lightbox-src="renders/stills/still_04_wheel_caliper_detail.png"
+              data-lightbox-caption="23-inch Forged Taigete Rim & Carbon-Ceramic Brake — Gold bull crest cap, diamond-cut twin-Y spokes, cross-drilled 440mm disc, 10-piston Giallo caliper & Pirelli P Zero sidewall"
+            >
+              <img src="renders/stills/still_04_wheel_caliper_detail.png" alt="Close-up of 23-inch Lamborghini Urus forged wheel and yellow brake caliper" loading="lazy" />
+            </button>
+            <div class="still-caption">
+              <div>
+                <h3 class="still-title">23" Forged Rim &amp; Ceramic Brake</h3>
+                <p class="still-sub">Diamond-cut twin-Y spokes, bull shield center cap, cross-drilled 440 mm disc, 10-piston yellow caliper, and Pirelli P Zero bump.</p>
+              </div>
+              <span class="still-spec">1920×1080 · 68 mm</span>
+            </div>
+          </article>
+
+          <article class="still-card">
+            <button
+              type="button"
+              class="still-thumb"
+              data-lightbox-src="renders/stills/still_05_luxury_interior_cockpit.png"
+              data-lightbox-caption="Luxury Nero/Giallo Cockpit — Hexagonal digital CORSA instrument cluster, dual LIS touchscreens, flat-bottom bull-crested steering wheel, paddle shifters & red start flap"
+            >
+              <img src="renders/stills/still_05_luxury_interior_cockpit.png" alt="Lamborghini Urus luxury cockpit interior with lit digital screens" loading="lazy" />
+            </button>
+            <div class="still-caption">
+              <div>
+                <h3 class="still-title">Nero Ade / Giallo Luxury Cockpit</h3>
+                <p class="still-sub">Illuminated CORSA digital gauge cluster, dual LIS navigation/climate screens, flat-bottom wheel, paddles, and red start flap.</p>
+              </div>
+              <span class="still-spec">1920×1080 · 22 mm</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="angles">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · Multi-Camera Direction</p>
+            <h2 class="section-title">All 7 Animated Camera Angles</h2>
+          </div>
+          <p class="section-desc">
+            Each tracking camera lives in the <code>Cameras</code> collection with dedicated target tracking,
+            cinematic focal lengths, depth of field, and automatic timeline cut markers.
+          </p>
+        </div>
+
+        <div class="angles-layout">
+          <div class="angle-stage">
+            <button
+              type="button"
+              class="angle-stage-btn"
+              id="angle-stage-trigger"
+              data-lightbox-src="renders/angles/angle_05_front_3q_cornering.png"
+              data-lightbox-caption="CAM_05_Front3QDrive (44 mm) — Sweeping S-Bend Cornering: Visible Ackermann front-wheel steering, outward body roll, and FIA red/white apex curbs"
+            >
+              <img id="angle-stage-img" src="renders/angles/angle_05_front_3q_cornering.png" alt="Front three-quarter S-bend cornering camera render" />
+            </button>
+            <div class="angle-stage-meta">
+              <div>
+                <h3 class="angle-stage-title" id="angle-stage-title">Front 3/4 Driving &amp; S-Bend Cornering</h3>
+                <p class="angle-stage-desc" id="angle-stage-desc">Visible Ackermann front-wheel steering into the apex, outward chassis roll (±2.73°), and FIA red/white apex curbing.</p>
+              </div>
+              <span class="angle-stage-cam" id="angle-stage-cam">CAM_05 · 44 mm · f228</span>
+            </div>
+          </div>
+
+          <div class="angle-list" role="tablist" aria-label="Camera angles">
+            <button
+              type="button"
+              class="angle-item"
+              data-src="renders/angles/angle_01_front_track.png"
+              data-title="Front Tracking Approach"
+              data-desc="Low front tracking camera capturing the Urus charging past the Sant'Agata launch pavilion at ~140 km/h."
+              data-cam="CAM_01 · 46 mm · f132"
+              id="angle-btn-1"
+            >
+              <img src="renders/angles/angle_01_front_track.png" alt="" loading="lazy" />
+              <span>
+                <span class="angle-item-label">01 · Front Approach</span>
+                <span class="angle-item-code">CAM_01_FrontTrack</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="angle-item"
+              data-src="renders/angles/angle_02_low_side_accel.png"
+              data-title="Low-Angle Side Acceleration"
+              data-desc="Asphalt-hugging side tracking shot highlighting launch squat weight transfer and rapidly accelerating wheels."
+              data-cam="CAM_02 · 36 mm · f78"
+              id="angle-btn-2"
+            >
+              <img src="renders/angles/angle_02_low_side_accel.png" alt="" loading="lazy" />
+              <span>
+                <span class="angle-item-label">02 · Low Side Accel</span>
+                <span class="angle-item-code">CAM_02_LowSideAccel</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="angle-item"
+              data-src="renders/angles/angle_03_rear_track.png"
+              data-title="Rear Braking &amp; Deceleration"
+              data-desc="Low rear tracking shot revealing blazing crimson brake lights, roof 3rd brake bar, diffuser, and quad exhausts."
+              data-cam="CAM_03 · 44 mm · f274"
+              id="angle-btn-3"
+            >
+              <img src="renders/angles/angle_03_rear_track.png" alt="" loading="lazy" />
+              <span>
+                <span class="angle-item-label">03 · Rear Tracking</span>
+                <span class="angle-item-code">CAM_03_RearTrack</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="angle-item"
+              data-src="renders/angles/angle_04_wheel_closeup.png"
+              data-title="Spinning Wheel &amp; Caliper Close-Up"
+              data-desc="Tight wheel-level camera-car rig showing high-speed spoke blur framing the stationary yellow 10-piston caliper."
+              data-cam="CAM_04 · 65 mm · f105"
+              id="angle-btn-4"
+            >
+              <img src="renders/angles/angle_04_wheel_closeup.png" alt="" loading="lazy" />
+              <span>
+                <span class="angle-item-label">04 · Wheel Close-Up</span>
+                <span class="angle-item-code">CAM_04_WheelCloseUp</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="angle-item is-active"
+              data-src="renders/angles/angle_05_front_3q_cornering.png"
+              data-title="Front 3/4 Driving &amp; S-Bend Cornering"
+              data-desc="Visible Ackermann front-wheel steering into the apex, outward chassis roll (±2.73°), and FIA red/white apex curbing."
+              data-cam="CAM_05 · 44 mm · f228"
+              id="angle-btn-5"
+            >
+              <img src="renders/angles/angle_05_front_3q_cornering.png" alt="" loading="lazy" />
+              <span>
+                <span class="angle-item-label">05 · Front 3/4 Cornering</span>
+                <span class="angle-item-code">CAM_05_Front3QDrive</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="angle-item"
+              data-src="renders/angles/angle_06_overhead_track.png"
+              data-title="Overhead Drone Tracking"
+              data-desc="Elevated sweeping drone perspective highlighting hood louvers, panoramic black roof, and high-speed asphalt parallax."
+              data-cam="CAM_06 · 38 mm · f156"
+              id="angle-btn-6"
+            >
+              <img src="renders/angles/angle_06_overhead_track.png" alt="" loading="lazy" />
+              <span>
+                <span class="angle-item-label">06 · Overhead Drone</span>
+                <span class="angle-item-code">CAM_06_OverheadTrack</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="angle-item"
+              data-src="renders/angles/angle_07_final_orbit.png"
+              data-title="Final Golden-Hour Hero Orbit"
+              data-desc="Smooth 160° commercial orbit concluding at the architectural overlook once the vehicle comes to a complete halt."
+              data-cam="CAM_07 · 46 mm · f355"
+              id="angle-btn-7"
+            >
+              <img src="renders/angles/angle_07_final_orbit.png" alt="" loading="lazy" />
+              <span>
+                <span class="angle-item-label">07 · Final Hero Orbit</span>
+                <span class="angle-item-code">CAM_07_FinalOrbit</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dynamics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 · Verified Physics &amp; Rig Architecture</p>
+            <h2 class="section-title">Mechanical Quality Control</h2>
+          </div>
+          <p class="section-desc">
+            Solved at 240 Hz (10 sub-steps per frame) along a shared C²-continuous proving-ground spline and verified
+            programmatically across the entire 360-frame timeline.
+          </p>
+        </div>
+
+        <div class="specs-grid">
+          <div class="ledger">
+            <h3>Automated Vehicle Dynamics Verification</h3>
+            <ul class="ledger-list">
+              <li class="ledger-row">
+                <span class="ledger-k">Total Track Displacement</span>
+                <span class="ledger-v">232.00 m (0.00 m → 232.00 m)</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Peak Straight Velocity</span>
+                <span class="ledger-v">38.93 m/s (140.1 km/h)</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Tire Ground-Contact Error (All 4)</span>
+                <span class="ledger-v ledger-v--ok">0.0000 mm (PASS &lt; 1.0 mm)</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Differential Wheel Revolutions</span>
+                <span class="ledger-v">FL/RL 94.247 · FR/RR 94.136</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Ackermann Front Steering Peak</span>
+                <span class="ledger-v">FL 9.17° · FR 9.86° (+ Cabin Wheel)</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Longitudinal Squat / Brake Dive</span>
+                <span class="ledger-v">+2.11° squat / −2.47° dive</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Lateral Cornering Body Roll</span>
+                <span class="ledger-v">±2.73° outward weight transfer</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ledger">
+            <h3>Blender Scene &amp; Proportions Specification</h3>
+            <ul class="ledger-list">
+              <li class="ledger-row">
+                <span class="ledger-k">Real-World Dimensions (L × W × H)</span>
+                <span class="ledger-v">5.112 m × 2.016 m × 1.638 m</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Wheelbase &amp; 23" Tire Radius</span>
+                <span class="ledger-v">3.003 m · R = 0.392 m</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Scene Hierarchy</span>
+                <span class="ledger-v">191 Objects · 9 Collections</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Master Rig Controllers</span>
+                <span class="ledger-v">URUS_MASTER_CTRL → CHASSIS_RIG</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Articulated Suspension Links</span>
+                <span class="ledger-v">Wishbones (DAMPED_TRACK) · Coils (STRETCH_TO)</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">Render Pipeline</span>
+                <span class="ledger-v">Blender 4.2 Cycles · OIDN · AgX Punchy</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-k">External Textures &amp; Scripts</span>
+                <span class="ledger-v">13 PBR/UI Maps · 12 Python Modules</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="files">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">05 · Open Source Assets</p>
+            <h2 class="section-title">Download &amp; Rebuild Locally</h2>
+          </div>
+          <p class="section-desc">
+            Every mesh, material, rig controller, physics solver, and camera trajectory is generated reproducibly from
+            modular Python scripts and packaged into a ready-to-edit Blender 4.2 scene.
+          </p>
+        </div>
+
+        <div class="files-grid">
+          <div class="file-card">
+            <div>
+              <span class="file-ext">BLENDER 4.2 PROJECT · 6.7 MB</span>
+              <h3 class="file-name">lamborghini_urus_commercial.blend</h3>
+              <p class="file-desc">Complete editable scene with all 9 collections, rigged suspension, 360-frame keyframes, and 7 timeline-bound cameras.</p>
+            </div>
+            <a href="lamborghini_urus_commercial.blend" download class="btn btn-primary">Download .blend</a>
+          </div>
+
+          <div class="file-card">
+            <div>
+              <span class="file-ext">H.264 COMMERCIAL · 6.4 MB</span>
+              <h3 class="file-name">lamborghini_urus_commercial.mp4</h3>
+              <p class="file-desc">Final 1280×720 24 fps H.264 commercial across Scenes A–F with real Cycles shutter motion blur and OpenImageDenoise.</p>
+            </div>
+            <a href="lamborghini_urus_commercial.mp4" download class="btn btn-secondary">Download .mp4</a>
+          </div>
+
+          <div class="file-card">
+            <div>
+              <span class="file-ext">PYTHON PIPELINE · 12 SCRIPTS</span>
+              <h3 class="file-name">Modular Source &amp; Textures</h3>
+              <p class="file-desc">Inspect or modify body surfacing, interior displays, wheel geometry, track spline curvature, and vehicle dynamics in Python.</p>
+            </div>
+            <a href="https://github.com/Krptonoob/lamborghini-urus-blender/tree/main/scripts" target="_blank" rel="noopener" class="btn btn-secondary">Browse Scripts on GitHub</a>
+          </div>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>Local Rebuild &amp; Render Pipeline (Blender 4.2 LTS + Python 3 + FFmpeg)</span>
+            <button type="button" class="speed-btn" id="btn-copy-cmd">Copy commands</button>
+          </div>
+          <pre id="rebuild-commands">git clone https://github.com/Krptonoob/lamborghini-urus-blender.git
+cd lamborghini-urus-blender
+
+# 1. Regenerate external PBR &amp; cockpit UI textures
+python3 scripts/generate_textures.py
+
+# 2. Rebuild lamborghini_urus_commercial.blend and verify vehicle physics QC
+blender --background --python scripts/assemble_project.py
+
+# 3. Render 1080p hero stills, 7 camera angles, and full commercial MP4
+blender --background --python scripts/render_deliverables.py -- --stills --angles
+blender --background --python scripts/render_deliverables.py -- --animation --encode --res 1280x720 --samples 24 --step 1</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Lamborghini Urus · Procedural Blender 4.2 Cycles Production</span>
+      <a href="https://github.com/Krptonoob/lamborghini-urus-blender" target="_blank" rel="noopener">github.com/Krptonoob/lamborghini-urus-blender</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <div class="lightbox-bar">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <button type="button" class="btn btn-secondary btn-sm" id="lightbox-prev">Prev</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="lightbox-next">Next</button>
+        <button type="button" class="btn btn-primary btn-sm" id="lightbox-close">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
